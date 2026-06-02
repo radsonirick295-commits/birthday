@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 生日快乐，我的宝贝！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #1a1a2e 75%, #16213e 100%);
+            background-size: 400% 400%;
+            animation: bgShift 20s ease infinite;
+            font-family: 'Georgia', 'STSong', 'SimSun', 'Noto Serif SC', serif;
+            overflow-x: hidden;
+            cursor: default;
+            user-select: none;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        /* ---- Stars ---- */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
+        }
+
+        /* ---- Main Container ---- */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ---- Envelope ---- */
+        .envelope-wrapper {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope.opened {
+            transform: rotateX(10deg) translateY(-20px);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(231, 76, 60, 0.4);
+            overflow: hidden;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #a93226;
+            transform-origin: top center;
+            transition: transform 0.6s ease;
+            z-index: 2;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #f9ca24, #f0932b);
+            border-radius: 50%;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(249, 202, 36, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(249, 202, 36, 0.5); }
+            50% { box-shadow: 0 5px 40px rgba(249, 202, 36, 0.9); }
+        }
+
+        .envelope-letter {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 270px;
+            height: 160px;
+            background: #fffef5;
+            border-radius: 5px;
+            z-index: 1;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .envelope.opened .envelope-letter {
+            transform: translateY(-180px) scale(1.1);
+        }
+
+        .envelope-letter-text {
+            color: #c0392b;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .envelope-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            animation: bounce 1.5s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        /* ---- Title ---- */
+        .title-section {
+            text-align: center;
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .title-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, #f9ca24, #e74c3c, #f0932b, #f9ca24);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 3s ease infinite;
+            font-weight: bold;
+            text-shadow: none;
+            margin-bottom: 10px;
+        }
+
+        @keyframes goldShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+        }
+
+        /* ---- Cake ---- */
+        .cake-container {
+            position: relative;
+            margin: 30px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.3s;
+        }
+
+        .cake-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 180px;
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .cake-layer-1 {
+            bottom: 0;
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(180deg, #f8c291, #e55039);
+            box-shadow: 0 10px 30px rgba(229, 80, 57, 0.4);
+        }
+
+        .cake-layer-2 {
+            bottom: 50px;
+            width: 140px;
+            height: 50px;
+            background: linear-gradient(180deg, #f6e58d, #f9ca24);
+            box-shadow: 0 8px 25px rgba(249, 202, 36, 0.4);
+        }
+
+        .cake-layer-3 {
+            bottom: 90px;
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(180deg, #ff7979, #eb4d4b);
+            box-shadow: 0 6px 20px rgba(235, 77, 75, 0.4);
+        }
+
+        .cake-frosting {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            top: -8px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 8px,
+                rgba(255,255,255,0.4) 8px,
+                rgba(255,255,255,0.4) 12px
+            );
+            border-radius: 50%;
+        }
+
+        .cake-plate {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 20px;
+            background: linear-gradient(180deg, #dfe6e9, #b2bec3);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Candles */
+        .candles {
+            position: absolute;
+            bottom: 125px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .candle {
+            position: relative;
+            width: 8px;
+            height: 35px;
+            background: linear-gradient(180deg, #ff6b6b, #ee5a24);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .candle:nth-child(2) {
+            background: linear-gradient(180deg, #ffd32a, #f9ca24);
+        }
+
+        .candle:nth-child(3) {
+            background: linear-gradient(180deg, #ff9ff3, #f368e0);
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #f9ca24, #f0932b 40%, #e74c3c 70%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.15s ease-in-out infinite alternate;
+        }
+
+        .flame::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+            25% { transform: translateX(-50%) scaleY(1.1) scaleX(0.9); }
+            50% { transform: translateX(-50%) scaleY(0.9) scaleX(1.1); }
+            75% { transform: translateX(-50%) scaleY(1.05) scaleX(0.95); }
+            100% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05); }
+        }
+
+        /* ---- Message Section ---- */
+        .message-section {
+            text-align: center;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.6s;
+        }
+
+        .message-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-text {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 2.2;
+            letter-spacing: 1px;
+        }
+
+        .message-text .highlight {
+            color: #f9ca24;
+            font-weight: bold;
+        }
+
+        .heart-divider {
+            margin: 20px 0;
+            font-size: 24px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ---- Gallery ---- */
+        .gallery-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.9s;
+        }
+
+        .gallery-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .memory-card {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-8px) rotate(3deg);
+            box-shadow: 0 15px 35px rgba(249, 202, 36, 0.3);
+            border-color: rgba(249, 202, 36, 0.5);
+        }
+
+        /* ---- Floating Elements ---- */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(var(--rot)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ---- Confetti ---- */
+        .confetti-piece {
+            position: fixed;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall var(--fall-dur) linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(var(--spin));
+                opacity: 0;
+            }
+        }
+
+        /* ---- Button ---- */
+        .btn-blow {
+            margin-top: 20px;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #f9ca24, #e74c3c);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(249, 202, 36, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 1.2s, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-blow.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-blow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(249, 202, 36, 0.6);
+        }
+
+        .btn-blow:active {
+            transform: translateY(0);
+        }
+
+        /* ---- Countdown if present ---- */
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-num {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f9ca24;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 10px 18px;
+            min-width: 70px;
+        }
+
+        .countdown-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        /* ---- Music hint ---- */
+        .music-note {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .music-note:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .music-note.playing {
+            animation: musicPulse 0.8s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(249,202,36,0.3); }
+            50% { box-shadow: 0 0 30px rgba(249,202,36,0.7); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .envelope { width: 220px; height: 150px; }
+            .envelope-flap {
+                border-left-width: 110px;
+                border-right-width: 110px;
+                border-top-width: 75px;
+            }
+            .envelope-letter {
+                width: 195px;
+                height: 120px;
+                padding: 15px;
+            }
+            .envelope.opened .envelope-letter {
+                transform: translateY(-140px) scale(1.05);
+            }
+            .envelope-seal {
+                width: 45px; height: 45px; font-size: 22px;
+            }
+            .cake { transform: scale(0.75); }
+            .memory-card { width: 90px; height: 90px; font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating elements -->
+    <div class="floating-elements" id="floatingEls"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- Envelope -->
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">💝</div>
+                </div>
+                <div class="envelope-letter">
+                    <div class="envelope-letter-text">
+                        亲爱的宝贝：<br>
+                        今天是你的生日，<br>
+                        我想对你说……<br>
+                        <strong>❤️ 生日快乐！❤️</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="envelope-hint" id="hint">👆 点击打开信封</div>
+        </div>
+
+        <!-- Title -->
+        <div class="title-section" id="titleSection">
+            <h1 class="main-title">🎂 生日快乐 🎂</h1>
+            <p class="subtitle" id="nameSubtitle">献给我最爱的宝贝 💕</p>
+        </div>
+
+        <!-- Cake -->
+        <div class="cake-container" id="cakeContainer">
+            <div class="cake">
+                <div class="cake-layer cake-layer-1">
+                    <div class="cake-frosting"></div>
+                </div>
+                <div class="cake-layer cake-layer-2">
+                    <div class="cake-frosting"></div>
+                </div>
+                <div class="cake-layer cake-layer-3">
+                    <div class="cake-frosting"></div>
+                </div>
+                <div class="candles" id="candles">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                </div>
+                <div class="cake-plate"></div>
+            </div>
+        </div>
+
+        <!-- Message -->
+        <div class="message-section" id="messageSection">
+            <p class="message-text">
+                ✨ 今天是属于你的特别日子 ✨<br><br>
+                愿所有的<span class="highlight">快乐</span>都向你靠拢<br>
+                愿所有的<span class="highlight">幸福</span>都把你围绕<br>
+                愿所有的<span class="highlight">好运</span>都与你相伴<br><br>
+                你的笑容是我生命里<span class="highlight">最美的风景</span><br>
+                感谢有你，让我的世界变得<span class="highlight">如此不同</span><br><br>
+                <strong>💖 我爱你，生日快乐！💖</strong>
+            </p>
+            <div class="heart-divider">💕 💕 💕</div>
+        </div>
+
+        <!-- Memory Gallery -->
+        <div class="gallery-section" id="gallerySection">
+            <div class="memory-card">🌸</div>
+            <div class="memory-card">🎁</div>
+            <div class="memory-card">💝</div>
+            <div class="memory-card">🌟</div>
+            <div class="memory-card">🦋</div>
+            <div class="memory-card">🎀</div>
+        </div>
+
+        <!-- Blow Candle Button -->
+        <button class="btn-blow" id="btnBlow" onclick="blowCandles()">
+            🎂 吹蜡烛许愿吧！
+        </button>
+
+    </div>
+
+    <!-- Music Toggle -->
+    <div class="music-note" id="musicNote" onclick="toggleMusic()" title="点击播放音乐">
+        🎵
+    </div>
+
+    <script>
+        // ============ Init ============
+        function init() {
+            createStars();
+            createFloatingElements();
+            // Auto-open envelope after a short delay
+            setTimeout(openEnvelope, 1500);
+        }
+
+        // ============ Stars ============
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = 120;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 3 + 1;
+                const dur = Math.random() * 3 + 1.5;
+                const delay = Math.random() * 5;
+                html += `<div class="star" style="
+                    left:${x}%;top:${y}%;
+                    width:${size}px;height:${size}px;
+                    --dur:${dur}s;--delay:${delay}s;
+                "></div>`;
+            }
+            starsContainer.innerHTML = html;
+        }
+
+        // ============ Floating Elements ============
+        function createFloatingElements() {
+            const container = document.getElementById('floatingEls');
+            const emojis = ['🌸', '💕', '🦋', '✨', '💖', '🌹', '🎀', '💫', '🕊️', '🌟', '💝', '🎵'];
+            let html = '';
+            for (let i = 0; i < 20; i++) {
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                const left = Math.random() * 95;
+                const dur = Math.random() * 10 + 12;
+                const delay = Math.random() * 12;
+                const rot = Math.random() * 360;
+                html += `<div class="float-item" style="
+                    left:${left}%;
+                    --dur:${dur}s;
+                    --delay:${delay}s;
+                    --rot:${rot}deg;
+                ">${emoji}</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // ============ Open Envelope ============
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const hint = document.getElementById('hint');
+            if (envelope.classList.contains('opened')) return;
+
+            envelope.classList.add('opened');
+            hint.style.opacity = '0';
+            hint.style.transition = 'opacity 0.5s ease';
+
+            // Reveal sections sequentially
+            setTimeout(() => document.getElementById('titleSection').classList.add('visible'), 400);
+            setTimeout(() => document.getElementById('cakeContainer').classList.add('visible'), 700);
+            setTimeout(() => document.getElementById('messageSection').classList.add('visible'), 1000);
+            setTimeout(() => document.getElementById('gallerySection').classList.add('visible'), 1300);
+            setTimeout(() => document.getElementById('btnBlow').classList.add('visible'), 1600);
+        }
+
+        // ============ Blow Candles ============
+        function blowCandles() {
+            const candles = document.getElementById('candles');
+            const flames = candles.querySelectorAll('.flame');
+
+            // Extinguish flames
+            flames.forEach((flame, i) => {
+                setTimeout(() => {
+                    flame.style.opacity = '0';
+                    flame.style.transform = 'translateX(-50%) scale(0)';
+                    flame.style.transition = 'all 0.3s ease';
+                }, i * 200);
+            });
+
+            // Launch confetti!
+            launchConfetti();
+
+            // Show smoke
+            setTimeout(() => {
+                flames.forEach(flame => {
+                    flame.style.background = 'rgba(200,200,200,0.5)';
+                    flame.style.opacity = '0.5';
+                    flame.style.transform = 'translateX(-50%) scale(1.5) translateY(-10px)';
+                    flame.style.transition = 'all 0.8s ease';
+                });
+            }, 800);
+
+            // Reset after a while
+            setTimeout(() => {
+                flames.forEach(flame => {
+                    flame.style.opacity = '1';
+                    flame.style.transform = 'translateX(-50%) scale(1) translateY(0)';
+                    flame.style.background = '';
+                    flame.style.transition = 'all 0.5s ease';
+                });
+            }, 4000);
+
+            // Change button text
+            const btn = document.getElementById('btnBlow');
+            btn.textContent = '🎉 愿望一定会实现！';
+            setTimeout(() => { btn.textContent = '🎂 再吹一次？'; }, 3000);
+        }
+
+        // ============ Confetti ============
+        function launchConfetti() {
+            const colors = [
+                '#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3',
+                '#54a0ff', '#5f27cd', '#01a3a4', '#f368e0',
+                '#ff6348', '#ffc312', '#12CBC4', '#ED4C67',
+                '#f9ca24', '#e74c3c', '#ff7979', '#7ed6df',
+                '#e056a0', '#f6e58d', '#badc58', '#c7ecee'
+            ];
+            const shapes = ['square', 'circle'];
+
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 12 + 6;
+                const left = Math.random() * 100;
+                const fallDur = Math.random() * 3 + 3;
+                const spin = Math.random() * 720 + 360;
+                const drift = (Math.random() - 0.5) * 200;
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+
+                confetti.style.cssText = `
+                    left: ${left}%;
+                    top: -30px;
+                    width: ${size}px;
+                    height: ${shape === 'circle' ? size : size * 1.8}px;
+                    background: ${color};
+                    border-radius: ${shape === 'circle' ? '50%' : '2px'};
+                    --fall-dur: ${fallDur}s;
+                    --spin: ${spin}deg;
+                    animation-delay: ${Math.random() * 0.5}s;
+                `;
+
+                document.body.appendChild(confetti);
+
+                // Add horizontal drift via a secondary animation
+                confetti.animate([
+                    { transform: `translateX(0) translateY(-100px) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateX(${drift}px) translateY(110vh) rotate(${spin}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDur * 1000,
+                    delay: Math.random() * 500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+
+                // Clean up after animation
+                setTimeout(() => confetti.remove(), fallDur * 1000 + 1000);
+            }
+
+            // Also do a burst of larger confetti
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'confetti-piece';
+                const left = 40 + Math.random() * 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                heart.style.cssText = `
+                    left: ${left}%;
+                    top: 60%;
+                    width: 20px;
+                    height: 20px;
+                    background: ${color};
+                    border-radius: 50%;
+                    --fall-dur: ${Math.random() * 2 + 2}s;
+                    --spin: ${Math.random() * 360}deg;
+                    font-size: 22px;
+                `;
+                heart.textContent = ['💕', '✨', '💖', '🌟', '🎀'][Math.floor(Math.random() * 5)];
+
+                document.body.appendChild(heart);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 200 + 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 300;
+
+                heart.animate([
+                    { transform: 'translate(0, 0) scale(0)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: 2500,
+                    delay: i * 30,
+                    easing: 'cubic-bezier(0, 0.7, 0.3, 1)',
+                    fill: 'forwards'
+                });
+
+                setTimeout(() => heart.remove(), 3000);
+            }
+        }
+
+        // ============ Music Toggle ============
+        let musicPlaying = false;
+        let audioCtx = null;
+        let musicInterval = null;
+
+        function toggleMusic() {
+            const musicNote = document.getElementById('musicNote');
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (musicPlaying) {
+                musicPlaying = false;
+                musicNote.classList.remove('playing');
+                if (musicInterval) clearInterval(musicInterval);
+                musicNote.textContent = '🎵';
+            } else {
+                musicPlaying = true;
+                musicNote.classList.add('playing');
+                musicNote.textContent = '🎶';
+                playHappyBirthday();
+            }
+        }
+
+        // Simple Happy Birthday melody using Web Audio API
+        function playHappyBirthday() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            // Happy Birthday notes (frequencies in Hz)
+            // G G A G C B  |  G G A G D C  |  G G G E C B A  |  F F E C D C
+            const notes = [
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 440, dur: 0.5 },  // A
+                { freq: 392, dur: 0.5 },  // G
+                { freq: 523, dur: 0.5 },  // C
+                { freq: 494, dur: 0.8 },  // B
+                { freq: 0, dur: 0.3 },    // rest
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 440, dur: 0.5 },  // A
+                { freq: 392, dur: 0.5 },  // G
+                { freq: 587, dur: 0.5 },  // D
+                { freq: 523, dur: 0.8 },  // C
+                { freq: 0, dur: 0.3 },    // rest
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 392, dur: 0.4 },  // G
+                { freq: 784, dur: 0.5 },  // G (high)
+                { freq: 659, dur: 0.5 },  // E
+                { freq: 523, dur: 0.5 },  // C
+                { freq: 494, dur: 0.5 },  // B
+                { freq: 440, dur: 0.8 },  // A
+                { freq: 0, dur: 0.3 },    // rest
+                { freq: 698, dur: 0.4 },  // F
+                { freq: 698, dur: 0.4 },  // F
+                { freq: 659, dur: 0.5 },  // E
+                { freq: 523, dur: 0.5 },  // C
+                { freq: 587, dur: 0.5 },  // D
+                { freq: 523, dur: 1.0 },  // C
+            ];
+
+            let time = audioCtx.currentTime;
+
+            notes.forEach(({ freq, dur }) => {
+                if (freq > 0) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+
+                    // ADSR envelope
+                    gain.gain.setValueAtTime(0, time);
+                    gain.gain.linearRampToValueAtTime(0.2, time + 0.02);
+                    gain.gain.linearRampToValueAtTime(0.15, time + dur * 0.7);
+                    gain.gain.linearRampToValueAtTime(0, time + dur);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(time);
+                    osc.stop(time + dur);
+                }
+                time += dur;
+            });
+
+            // Auto-stop after melody
+            const totalDuration = notes.reduce((sum, n) => sum + n.dur, 0) * 1000;
+            if (musicInterval) clearTimeout(musicInterval);
+            musicInterval = setTimeout(() => {
+                musicPlaying = false;
+                document.getElementById('musicNote').classList.remove('playing');
+                document.getElementById('musicNote').textContent = '🎵';
+            }, totalDuration + 500);
+        }
+
+        // ============ Memory Card Click ============
+        document.getElementById('gallerySection').addEventListener('click', function(e) {
+            if (e.target.classList.contains('memory-card')) {
+                const messages = [
+                    '每一个瞬间都值得珍藏 💕',
+                    '你就是上天给我最好的礼物 🎁',
+                    '我的心永远属于你 💝',
+                    '你是我生命中最亮的星 🌟',
+                    '愿你的每一天都如蝴蝶般美丽 🦋',
+                    '我们的故事，未完待续... 🎀'
+                ];
+                const idx = Array.from(this.children).indexOf(e.target);
+                if (idx >= 0 && idx < messages.length) {
+                    showToast(messages[idx]);
+                }
+            }
+        });
+
+        function showToast(msg) {
+            // Remove existing toast
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            toast.style.cssText = `
+                position: fixed;
+                top: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(249, 202, 36, 0.95);
+                color: #1a1a2e;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-size: 1.1rem;
+                font-weight: bold;
+                z-index: 200;
+                animation: toastIn 0.5s ease, toastOut 0.5s ease 2.5s forwards;
+                box-shadow: 0 10px 40px rgba(249, 202, 36, 0.5);
+                pointer-events: none;
+            `;
+            document.body.appendChild(toast);
+
+            // Add keyframe if not exists
+            if (!document.getElementById('toast-style')) {
+                const style = document.createElement('style');
+                style.id = 'toast-style';
+                style.textContent = `
+                    @keyframes toastIn {
+                        from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+                        to { opacity: 1; transform: translateX(-50%) translateY(0); }
+                    }
+                    @keyframes toastOut {
+                        from { opacity: 1; transform: translateX(-50%) translateY(0); }
+                        to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        // ============ Initialize ============
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
