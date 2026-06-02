@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎂 生日快乐，我的宝贝！</title>
+    <title>🎂 秦海岭，生日快乐！</title>
     <style>
         * {
             margin: 0;
@@ -313,6 +313,26 @@
             background: linear-gradient(180deg, #dfe6e9, #b2bec3);
             border-radius: 50%;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cake-name {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: bold;
+            color: #f9ca24;
+            letter-spacing: 8px;
+            z-index: 5;
+            text-shadow: 0 0 15px rgba(249, 202, 36, 0.8), 0 2px 5px rgba(0,0,0,0.3);
+            animation: nameGlow 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes nameGlow {
+            0%, 100% { text-shadow: 0 0 15px rgba(249, 202, 36, 0.8), 0 2px 5px rgba(0,0,0,0.3); }
+            50% { text-shadow: 0 0 30px rgba(249, 202, 36, 1), 0 0 50px rgba(255, 107, 107, 0.6), 0 2px 5px rgba(0,0,0,0.3); }
         }
 
         /* Candles */
@@ -639,20 +659,20 @@
                 </div>
                 <div class="envelope-letter">
                     <div class="envelope-letter-text">
-                        亲爱的宝贝：<br>
+                        亲爱的秦海岭：<br>
                         今天是你的生日，<br>
                         我想对你说……<br>
                         <strong>❤️ 生日快乐！❤️</strong>
                     </div>
                 </div>
             </div>
-            <div class="envelope-hint" id="hint">👆 点击打开信封</div>
+            <div class="envelope-hint" id="hint">👆 秦海岭，打开看看</div>
         </div>
 
         <!-- Title -->
         <div class="title-section" id="titleSection">
-            <h1 class="main-title">🎂 生日快乐 🎂</h1>
-            <p class="subtitle" id="nameSubtitle">献给我最爱的宝贝 💕</p>
+            <h1 class="main-title">🎂 秦海岭，生日快乐 🎂</h1>
+            <p class="subtitle" id="nameSubtitle">献给我最爱的海岭 💕</p>
         </div>
 
         <!-- Cake -->
@@ -673,19 +693,20 @@
                     <div class="candle"><div class="flame"></div></div>
                 </div>
                 <div class="cake-plate"></div>
+                <div class="cake-name">秦 海 岭</div>
             </div>
         </div>
 
         <!-- Message -->
         <div class="message-section" id="messageSection">
             <p class="message-text">
-                ✨ 今天是属于你的特别日子 ✨<br><br>
-                愿所有的<span class="highlight">快乐</span>都向你靠拢<br>
+                ✨ 秦海岭，今天是属于你的特别日子 ✨<br><br>
+                愿所有的<span class="highlight">快乐</span>都向海岭靠拢<br>
                 愿所有的<span class="highlight">幸福</span>都把你围绕<br>
                 愿所有的<span class="highlight">好运</span>都与你相伴<br><br>
-                你的笑容是我生命里<span class="highlight">最美的风景</span><br>
+                海岭的笑容是我生命里<span class="highlight">最美的风景</span><br>
                 感谢有你，让我的世界变得<span class="highlight">如此不同</span><br><br>
-                <strong>💖 我爱你，生日快乐！💖</strong>
+                <strong>💖 秦海岭，我爱你！生日快乐！💖</strong>
             </p>
             <div class="heart-divider">💕 💕 💕</div>
         </div>
@@ -702,13 +723,13 @@
 
         <!-- Blow Candle Button -->
         <button class="btn-blow" id="btnBlow" onclick="blowCandles()">
-            🎂 吹蜡烛许愿吧！
+            🎂 海岭，吹蜡烛许愿吧！
         </button>
 
     </div>
 
     <!-- Music Toggle -->
-    <div class="music-note" id="musicNote" onclick="toggleMusic()" title="点击播放音乐">
+    <div class="music-note" id="musicNote" onclick="toggleMusic()" title="点击为海岭播放生日歌">
         🎵
     </div>
 
@@ -819,8 +840,8 @@
 
             // Change button text
             const btn = document.getElementById('btnBlow');
-            btn.textContent = '🎉 愿望一定会实现！';
-            setTimeout(() => { btn.textContent = '🎂 再吹一次？'; }, 3000);
+            btn.textContent = '🎉 海岭的愿望一定会实现！';
+            setTimeout(() => { btn.textContent = '🎂 海岭，再吹一次？'; }, 3000);
         }
 
         // ============ Confetti ============
@@ -892,7 +913,7 @@
                     --spin: ${Math.random() * 360}deg;
                     font-size: 22px;
                 `;
-                heart.textContent = ['💕', '✨', '💖', '🌟', '🎀'][Math.floor(Math.random() * 5)];
+                heart.textContent = ['💕', '海岭', '💖', '秦', '🎀', '岭', '✨', '海岭'][Math.floor(Math.random() * 8)];
 
                 document.body.appendChild(heart);
 
@@ -1018,12 +1039,12 @@
         document.getElementById('gallerySection').addEventListener('click', function(e) {
             if (e.target.classList.contains('memory-card')) {
                 const messages = [
-                    '每一个瞬间都值得珍藏 💕',
-                    '你就是上天给我最好的礼物 🎁',
-                    '我的心永远属于你 💝',
-                    '你是我生命中最亮的星 🌟',
-                    '愿你的每一天都如蝴蝶般美丽 🦋',
-                    '我们的故事，未完待续... 🎀'
+                    '海岭，每一个瞬间都值得珍藏 💕',
+                    '海岭就是上天给我最好的礼物 🎁',
+                    '我的心永远属于秦海岭 💝',
+                    '海岭是我生命中最亮的星 🌟',
+                    '愿海岭每一天都如蝴蝶般美丽 🦋',
+                    '秦海岭，我们的故事未完待续... 🎀'
                 ];
                 const idx = Array.from(this.children).indexOf(e.target);
                 if (idx >= 0 && idx < messages.length) {
